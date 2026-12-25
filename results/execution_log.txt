@@ -1,0 +1,68 @@
+==============================================================================
+STW7082CEM BIG DATA PIPELINE - TRIPTI MALLA
+Title: Large-Scale Hospitality Review Analytics and Guest Satisfaction Classification
+==============================================================================
+Python: 3.11.2 | OpenJDK: 17.0.21 | PySpark: 3.5.3 | Master: local[*]
+SparkSession App: STW7082CEM_Hospitality_Review_Classification_Tripti_Malla
+Shuffle Partitions: 8 | Driver Memory: 4g | Adaptive Query Execution (AQE): Enabled
+
+--- STAGE 1: INGESTION & DATA QUALITY AUDIT ---
+Source: https://www.kaggle.com/datasets/jiashenliu/515k-hotel-reviews-data-in-europe (Hotel_Reviews.csv, 227.12 MB)
+Raw Shape: 515,738 rows x 17 columns across 4 data types (date, float, integer, string/text)
+Missing Values: 0 across 15 cols | lat=3,268 (0.63%), lng=3,268 (0.63%) -> imputed via city mean
+Exact Duplicates Removed: 526 | Cleaned Unique Rows: 515,212
+Date Coverage: 2015-08-04 to 2017-08-03 (731 days) | Unique Hotels: 1,492 | Nationalities: 227
+
+--- STAGE 2: CLEANING, COLUMN RETENTION & FEATURE ENGINEERING ---
+Retained Original Columns: 15/17 (88.24%) | Leakage Check: Reviewer_Score excluded from predictors
+Target: high_satisfaction = 1 if Reviewer_Score >= 9.0 else 0
+Class Balance: Positive (high_satisfaction=1) = 246,827 (47.91%) | Negative (0) = 268,385 (52.09%)
+Feature Vector Dim: 81 (18 scaled numeric + 31 one-hot categorical + 32 TF-IDF review text)
+
+--- STAGE 3: DISTRIBUTED SPARK SQL ANALYTICS & TABLEAU CSV EXPORTS (15 FILES) ---
+  [EXPORT] 01_monthly_review_satisfaction_trend.csv       |    25 rows x  8 cols
+  [EXPORT] 02_city_hotel_performance.csv                  |     6 rows x  8 cols
+  [EXPORT] 03_top_reviewer_nationalities.csv              |    30 rows x  6 cols
+  [EXPORT] 04_trip_type_satisfaction.csv                  |     3 rows x  6 cols
+  [EXPORT] 05_traveler_segment_profile.csv                |     6 rows x  6 cols
+  [EXPORT] 06_stay_duration_satisfaction.csv              |    10 rows x  4 cols
+  [EXPORT] 07_score_band_distribution.csv                 |     5 rows x  6 cols
+  [EXPORT] 08_word_count_sentiment_profile.csv            |     6 rows x  5 cols
+  [EXPORT] 09_mobile_vs_desktop_submissions.csv           |    12 rows x  6 cols
+  [EXPORT] 10_hotel_geospatial_summary.csv                | 1,494 rows x  9 cols
+  [EXPORT] 11_feature_correlation_matrix.csv              |   144 rows x  3 cols
+  [EXPORT] 12_classification_model_comparison.csv         |     4 rows x  9 cols
+  [EXPORT] 13_feature_importance.csv                      |    15 rows x  3 cols
+  [EXPORT] 14_roc_curve_comparison.csv                    |   164 rows x  4 cols
+  [EXPORT] 15_city_model_diagnostics.csv                  |     6 rows x  5 cols
+
+--- STAGE 4: PYSPARK MLLIB 4-MODEL CLASSIFICATION & CROSS-VALIDATION ---
+Stratified 80:20 Split (seed=42) -> Train: 412,671 (80.10%) | Test: 102,541 (19.90%)
+Feature Pipeline Fitted in 25.7s | Feature Vector Dim: 81
+  [MODEL] Logistic Regression            | ROC-AUC=0.8274 | PR-AUC=0.8031 | Acc=0.7508 | W-F1=0.7507 | Macro-F1=0.7501 | Time=32.8s
+          Confusion Matrix -> TN=41,191, FP=12,235, FN=13,315, TP=35,800
+  [MODEL] Decision Tree Classifier       | ROC-AUC=0.6923 | PR-AUC=0.6994 | Acc=0.7401 | W-F1=0.7403 | Macro-F1=0.7400 | Time=21.8s
+          Confusion Matrix -> TN=39,298, FP=14,128, FN=12,518, TP=36,597
+  [MODEL] Random Forest Classifier       | ROC-AUC=0.8186 | PR-AUC=0.7982 | Acc=0.7408 | W-F1=0.7405 | Macro-F1=0.7398 | Time=78.4s
+          Confusion Matrix -> TN=41,104, FP=12,322, FN=14,261, TP=34,854
+  [MODEL] Gradient-Boosted Trees (GBT)   | ROC-AUC=0.8284 | PR-AUC=0.8113 | Acc=0.7478 | W-F1=0.7478 | Macro-F1=0.7473 | Time=99.7s
+          Confusion Matrix -> TN=40,602, FP=12,824, FN=13,035, TP=36,080
+
+>>> BEST MODEL SELECTED: Gradient-Boosted Trees (GBT) (Test ROC-AUC = 0.8284, PR-AUC = 0.8113) <<<
+
+Top 10 Predictive Features (Gradient-Boosted Trees):
+   1. positive_word_share                          | importance=0.30776 (30.78%)
+   2. Review Text TF-IDF (32-dim Combined)         | importance=0.15385 (15.38%)
+   3. Average_Score                                | importance=0.14894 (14.89%)
+   4. net_word_balance                             | importance=0.07305 (7.31%)
+   5. has_negative_review                          | importance=0.06762 (6.76%)
+   6. nationality_group = United Kingdom           | importance=0.05429 (5.43%)
+   7. Review_Total_Negative_Word_Counts            | importance=0.03921 (3.92%)
+   8. nationality_group = United States of America | importance=0.03769 (3.77%)
+   9. Review_Total_Positive_Word_Counts            | importance=0.03394 (3.39%)
+  10. trip_type = Business                         | importance=0.01966 (1.97%)
+
+--- STAGE 5: ABLATION CHECK (WITHOUT HOTEL Average_Score) ---
+  [ABLATION] GBT without Average_Score | ROC-AUC=0.8110 | PR-AUC=0.7859 | Acc=0.7364 | W-F1=0.7363
+
+Pipeline completed successfully in 468.2s.

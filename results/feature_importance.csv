@@ -1,0 +1,16 @@
+feature,importance,importance_pct
+positive_word_share,0.31014,31.01
+Review Text TF-IDF (32-dim Combined),0.1611,16.11
+Average_Score,0.14651,14.65
+net_word_balance,0.0826,8.26
+nationality_group = United Kingdom,0.05495,5.49
+Review_Total_Negative_Word_Counts,0.04494,4.49
+nationality_group = United States of America,0.04213,4.21
+has_negative_review,0.03915,3.91
+Review_Total_Positive_Word_Counts,0.03425,3.42
+trip_type = Business,0.01941,1.94
+Total_Number_of_Reviews_Reviewer_Has_Given,0.01791,1.79
+trip_type = Leisure,0.0095,0.95
+nationality_group = Other,0.00769,0.77
+nationality_group = Ireland,0.00473,0.47
+review_year,0.00424,0.42

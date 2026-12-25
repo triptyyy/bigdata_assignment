@@ -1,0 +1,165 @@
+model,threshold,fpr,tpr
+Logistic Regression,0.0,1.0,1.0
+Logistic Regression,0.025,0.9755,0.99961
+Logistic Regression,0.05,0.93994,0.99868
+Logistic Regression,0.075,0.89558,0.99607
+Logistic Regression,0.1,0.84637,0.99179
+Logistic Regression,0.125,0.79411,0.98589
+Logistic Regression,0.15,0.74196,0.97828
+Logistic Regression,0.175,0.69189,0.96832
+Logistic Regression,0.2,0.64334,0.95775
+Logistic Regression,0.225,0.59426,0.9456
+Logistic Regression,0.25,0.54883,0.93139
+Logistic Regression,0.275,0.50636,0.91728
+Logistic Regression,0.3,0.4665,0.90062
+Logistic Regression,0.325,0.4285,0.88195
+Logistic Regression,0.35,0.39385,0.86289
+Logistic Regression,0.375,0.36207,0.84154
+Logistic Regression,0.4,0.33134,0.82073
+Logistic Regression,0.425,0.30274,0.80018
+Logistic Regression,0.45,0.27696,0.77764
+Logistic Regression,0.475,0.25293,0.75409
+Logistic Regression,0.5,0.22901,0.7289
+Logistic Regression,0.525,0.20795,0.70241
+Logistic Regression,0.55,0.18981,0.67678
+Logistic Regression,0.575,0.17164,0.65023
+Logistic Regression,0.6,0.15421,0.62258
+Logistic Regression,0.625,0.13765,0.5921
+Logistic Regression,0.65,0.12292,0.56109
+Logistic Regression,0.675,0.10699,0.52758
+Logistic Regression,0.7,0.09286,0.4926
+Logistic Regression,0.725,0.07863,0.45328
+Logistic Regression,0.75,0.06531,0.41055
+Logistic Regression,0.775,0.05218,0.36353
+Logistic Regression,0.8,0.04052,0.31329
+Logistic Regression,0.825,0.02937,0.25876
+Logistic Regression,0.85,0.01984,0.20155
+Logistic Regression,0.875,0.01185,0.14507
+Logistic Regression,0.9,0.00644,0.09109
+Logistic Regression,0.925,0.00298,0.04689
+Logistic Regression,0.95,0.0012,0.01804
+Logistic Regression,0.975,0.00037,0.00456
+Logistic Regression,1.0,0.0,0.0
+Decision Tree Classifier,0.0,1.0,1.0
+Decision Tree Classifier,0.025,1.0,1.0
+Decision Tree Classifier,0.05,1.0,1.0
+Decision Tree Classifier,0.075,1.0,1.0
+Decision Tree Classifier,0.1,1.0,1.0
+Decision Tree Classifier,0.125,0.69955,0.95906
+Decision Tree Classifier,0.15,0.69955,0.95906
+Decision Tree Classifier,0.175,0.65668,0.95089
+Decision Tree Classifier,0.2,0.65668,0.95089
+Decision Tree Classifier,0.225,0.65668,0.95089
+Decision Tree Classifier,0.25,0.54271,0.91329
+Decision Tree Classifier,0.275,0.54271,0.91329
+Decision Tree Classifier,0.3,0.49455,0.8939
+Decision Tree Classifier,0.325,0.49455,0.8939
+Decision Tree Classifier,0.35,0.37912,0.83158
+Decision Tree Classifier,0.375,0.37912,0.83158
+Decision Tree Classifier,0.4,0.33407,0.80071
+Decision Tree Classifier,0.425,0.28707,0.76282
+Decision Tree Classifier,0.45,0.26029,0.74049
+Decision Tree Classifier,0.475,0.26029,0.74049
+Decision Tree Classifier,0.5,0.26029,0.74049
+Decision Tree Classifier,0.525,0.26029,0.74049
+Decision Tree Classifier,0.55,0.22397,0.69527
+Decision Tree Classifier,0.575,0.20563,0.67051
+Decision Tree Classifier,0.6,0.20563,0.67051
+Decision Tree Classifier,0.625,0.20563,0.67051
+Decision Tree Classifier,0.65,0.18837,0.63663
+Decision Tree Classifier,0.675,0.16979,0.60145
+Decision Tree Classifier,0.7,0.08563,0.39876
+Decision Tree Classifier,0.725,0.08563,0.39876
+Decision Tree Classifier,0.75,0.08438,0.39548
+Decision Tree Classifier,0.775,0.08438,0.39548
+Decision Tree Classifier,0.8,0.08438,0.39548
+Decision Tree Classifier,0.825,0.0,0.0
+Decision Tree Classifier,0.85,0.0,0.0
+Decision Tree Classifier,0.875,0.0,0.0
+Decision Tree Classifier,0.9,0.0,0.0
+Decision Tree Classifier,0.925,0.0,0.0
+Decision Tree Classifier,0.95,0.0,0.0
+Decision Tree Classifier,0.975,0.0,0.0
+Decision Tree Classifier,1.0,0.0,0.0
+Random Forest Classifier,0.0,1.0,1.0
+Random Forest Classifier,0.025,1.0,1.0
+Random Forest Classifier,0.05,0.99948,0.99998
+Random Forest Classifier,0.075,0.99588,0.99998
+Random Forest Classifier,0.1,0.9834,0.99976
+Random Forest Classifier,0.125,0.95701,0.99868
+Random Forest Classifier,0.15,0.91079,0.99644
+Random Forest Classifier,0.175,0.84485,0.99008
+Random Forest Classifier,0.2,0.76624,0.97885
+Random Forest Classifier,0.225,0.67989,0.9615
+Random Forest Classifier,0.25,0.60489,0.94061
+Random Forest Classifier,0.275,0.53611,0.91817
+Random Forest Classifier,0.3,0.47531,0.89398
+Random Forest Classifier,0.325,0.4262,0.86882
+Random Forest Classifier,0.35,0.38395,0.84424
+Random Forest Classifier,0.375,0.34891,0.81959
+Random Forest Classifier,0.4,0.31943,0.79534
+Random Forest Classifier,0.425,0.29325,0.7719
+Random Forest Classifier,0.45,0.26815,0.74745
+Random Forest Classifier,0.475,0.2467,0.72471
+Random Forest Classifier,0.5,0.22684,0.70292
+Random Forest Classifier,0.525,0.21023,0.68315
+Random Forest Classifier,0.55,0.19489,0.66357
+Random Forest Classifier,0.575,0.18012,0.64247
+Random Forest Classifier,0.6,0.16544,0.61981
+Random Forest Classifier,0.625,0.14903,0.59403
+Random Forest Classifier,0.65,0.13175,0.56164
+Random Forest Classifier,0.675,0.1132,0.52106
+Random Forest Classifier,0.7,0.09252,0.4723
+Random Forest Classifier,0.725,0.07176,0.41551
+Random Forest Classifier,0.75,0.0519,0.34971
+Random Forest Classifier,0.775,0.03214,0.27222
+Random Forest Classifier,0.8,0.01864,0.19493
+Random Forest Classifier,0.825,0.00898,0.12367
+Random Forest Classifier,0.85,0.00238,0.05198
+Random Forest Classifier,0.875,0.00022,0.01108
+Random Forest Classifier,0.9,0.0,0.00077
+Random Forest Classifier,0.925,0.0,0.0
+Random Forest Classifier,0.95,0.0,0.0
+Random Forest Classifier,0.975,0.0,0.0
+Random Forest Classifier,1.0,0.0,0.0
+Gradient-Boosted Trees (GBT),0.0,1.0,1.0
+Gradient-Boosted Trees (GBT),0.025,1.0,1.0
+Gradient-Boosted Trees (GBT),0.05,1.0,1.0
+Gradient-Boosted Trees (GBT),0.075,0.93932,0.99839
+Gradient-Boosted Trees (GBT),0.1,0.87227,0.99385
+Gradient-Boosted Trees (GBT),0.125,0.79448,0.98622
+Gradient-Boosted Trees (GBT),0.15,0.72461,0.97471
+Gradient-Boosted Trees (GBT),0.175,0.66778,0.96404
+Gradient-Boosted Trees (GBT),0.2,0.61631,0.95215
+Gradient-Boosted Trees (GBT),0.225,0.56426,0.93611
+Gradient-Boosted Trees (GBT),0.25,0.52141,0.9218
+Gradient-Boosted Trees (GBT),0.275,0.48572,0.90791
+Gradient-Boosted Trees (GBT),0.3,0.45072,0.89217
+Gradient-Boosted Trees (GBT),0.325,0.41805,0.87419
+Gradient-Boosted Trees (GBT),0.35,0.38723,0.85636
+Gradient-Boosted Trees (GBT),0.375,0.3602,0.84039
+Gradient-Boosted Trees (GBT),0.4,0.33529,0.82256
+Gradient-Boosted Trees (GBT),0.425,0.31049,0.80426
+Gradient-Boosted Trees (GBT),0.45,0.28514,0.78275
+Gradient-Boosted Trees (GBT),0.475,0.26163,0.75936
+Gradient-Boosted Trees (GBT),0.5,0.23971,0.73601
+Gradient-Boosted Trees (GBT),0.525,0.21995,0.71263
+Gradient-Boosted Trees (GBT),0.55,0.20103,0.69075
+Gradient-Boosted Trees (GBT),0.575,0.18107,0.66497
+Gradient-Boosted Trees (GBT),0.6,0.16292,0.63805
+Gradient-Boosted Trees (GBT),0.625,0.14633,0.61065
+Gradient-Boosted Trees (GBT),0.65,0.12973,0.58084
+Gradient-Boosted Trees (GBT),0.675,0.11347,0.54773
+Gradient-Boosted Trees (GBT),0.7,0.09617,0.50993
+Gradient-Boosted Trees (GBT),0.725,0.08052,0.46782
+Gradient-Boosted Trees (GBT),0.75,0.06529,0.42382
+Gradient-Boosted Trees (GBT),0.775,0.05108,0.3741
+Gradient-Boosted Trees (GBT),0.8,0.03818,0.32153
+Gradient-Boosted Trees (GBT),0.825,0.02559,0.26179
+Gradient-Boosted Trees (GBT),0.85,0.01527,0.19841
+Gradient-Boosted Trees (GBT),0.875,0.00766,0.12835
+Gradient-Boosted Trees (GBT),0.9,0.00219,0.06025
+Gradient-Boosted Trees (GBT),0.925,0.00011,0.01211
+Gradient-Boosted Trees (GBT),0.95,0.0,0.0
+Gradient-Boosted Trees (GBT),0.975,0.0,0.0
+Gradient-Boosted Trees (GBT),1.0,0.0,0.0

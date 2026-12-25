@@ -1,0 +1,5 @@
+model,tn,fp,fn,tp
+Logistic Regression,41191,12235,13315,35800
+Decision Tree Classifier,39520,13906,12746,36369
+Random Forest Classifier,41307,12119,14591,34524
+Gradient-Boosted Trees (GBT),40619,12807,12966,36149

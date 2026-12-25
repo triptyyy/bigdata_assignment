@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/raw/Hotel_Reviews.csv
+data/processed/*.parquet/
+.DS_Store
+tableau/
+results_backup/
+data/processed_backup/
+*.bak
+*.log

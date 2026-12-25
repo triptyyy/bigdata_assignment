@@ -1,0 +1,66 @@
+==============================================================================
+STW7082CEM BIG DATA PIPELINE - TRIPTI MALLA
+Title: Large-Scale Hospitality Review Analytics and Guest Satisfaction Classification
+==============================================================================
+Python: 3.11.18 | Platform: macOS-26.2-arm64-arm-64bit
+Spark Version: 3.5.3 | Master: local[*]
+Dataset Path: /Users/triptimalla/Downloads/Tripti_Malla_STW7082CEM/data/raw/Hotel_Reviews.csv (227.12 MB)
+
+--- STAGE 1: INGESTION & DATA QUALITY AUDIT ---
+Raw Rows: 515,738 | Raw Columns: 17
+Non-zero null columns: {'lat': 3268, 'lng': 3268}
+Exact Duplicates Removed: 526 | Retained Unique Rows: 515,212
+
+--- STAGE 2: CLEANING, PARSING & FEATURE ENGINEERING ---
+Cleaned & Engineered Rows: 515,212
+Target Balance (high_satisfaction >= 9.0): Positive=246,827 (47.91%) | Standard/Low=268,385 (52.09%)
+Column Retention: 15 of 17 original columns retained in modelling (88.24%); 17/17 profiled in EDA.
+Excluded columns (2): Hotel_Address (city/country extracted; raw street dropped), days_since_review (redundant with Review_Date).
+Leakage Control: Reviewer_Score used strictly to define binary label high_satisfaction and excluded from feature vector.
+Saved audit JSON -> /Users/triptimalla/Downloads/Tripti_Malla_STW7082CEM/data/processed/data_quality_audit.json
+
+--- STAGE 3: DISTRIBUTED SPARK SQL ANALYTICS & TABLEAU EXPORTS (1-11) ---
+  [EXPORT] 01_monthly_review_satisfaction_trend.csv: 25 rows x 8 cols
+  [EXPORT] 02_city_hotel_performance.csv: 6 rows x 8 cols
+  [EXPORT] 03_top_reviewer_nationalities.csv: 30 rows x 6 cols
+  [EXPORT] 04_trip_type_satisfaction.csv: 3 rows x 6 cols
+  [EXPORT] 05_traveler_segment_profile.csv: 6 rows x 6 cols
+  [EXPORT] 06_stay_duration_satisfaction.csv: 10 rows x 4 cols
+  [EXPORT] 07_score_band_distribution.csv: 5 rows x 6 cols
+  [EXPORT] 08_word_count_sentiment_profile.csv: 6 rows x 5 cols
+  [EXPORT] 09_mobile_vs_desktop_submissions.csv: 12 rows x 6 cols
+  [EXPORT] 10_hotel_geospatial_summary.csv: 1,494 rows x 9 cols
+  [EXPORT] 11_feature_correlation_matrix.csv: 144 rows x 3 cols
+
+--- STAGE 4: PYSPARK MLLIB CLASSIFICATION PIPELINE (4 MODELS + CV) ---
+Stratified 80:20 Split -> Train: 412,671 (80.10%) | Test: 102,541 (19.90%)
+Feature Pipeline Fitted in 18.8s | Feature Vector Dim: 81
+  [MODEL] Logistic Regression            | ROC-AUC=0.8274 | PR-AUC=0.8031 | Acc=0.7508 | W-F1=0.7507 | Macro-F1=0.7501 | Time=20.8s
+          Confusion Matrix -> TN=41,191, FP=12,235, FN=13,315, TP=35,800
+  [MODEL] Decision Tree Classifier       | ROC-AUC=0.7030 | PR-AUC=0.7061 | Acc=0.7401 | W-F1=0.7402 | Macro-F1=0.7398 | Time=15.1s
+          Confusion Matrix -> TN=39,520, FP=13,906, FN=12,746, TP=36,369
+  [MODEL] Random Forest Classifier       | ROC-AUC=0.8177 | PR-AUC=0.7977 | Acc=0.7395 | W-F1=0.7391 | Macro-F1=0.7384 | Time=43.5s
+          Confusion Matrix -> TN=41,307, FP=12,119, FN=14,591, TP=34,524
+  [MODEL] Gradient-Boosted Trees (GBT)   | ROC-AUC=0.8287 | PR-AUC=0.8116 | Acc=0.7487 | W-F1=0.7486 | Macro-F1=0.7482 | Time=54.9s
+          Confusion Matrix -> TN=40,619, FP=12,807, FN=12,966, TP=36,149
+
+>>> BEST MODEL SELECTED: Gradient-Boosted Trees (GBT) (Test ROC-AUC = 0.8287) <<<
+
+Top 10 Features (Best Model):
+                                     feature  importance  importance_pct
+                         positive_word_share     0.31014           31.01
+        Review Text TF-IDF (32-dim Combined)     0.16110           16.11
+                               Average_Score     0.14651           14.65
+                            net_word_balance     0.08260            8.26
+          nationality_group = United Kingdom     0.05495            5.49
+           Review_Total_Negative_Word_Counts     0.04494            4.49
+nationality_group = United States of America     0.04213            4.21
+                         has_negative_review     0.03915            3.91
+           Review_Total_Positive_Word_Counts     0.03425            3.42
+                        trip_type = Business     0.01941            1.94
+  [EXPORT] 15_city_model_diagnostics.csv: 6 rows x 5 cols
+
+--- STAGE 5: ABLATION CHECK (WITHOUT HOTEL Average_Score) ---
+  [ABLATION] GBT without Average_Score | ROC-AUC=0.8122 | PR-AUC=0.7881 | Acc=0.7375 | W-F1=0.7373
+
+Pipeline completed successfully in 242.0s.

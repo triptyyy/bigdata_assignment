@@ -1,0 +1,5 @@
+model,roc_auc,pr_auc,accuracy,weighted_f1,macro_f1,weighted_precision,weighted_recall,train_time_sec
+Logistic Regression,0.8274,0.8031,0.7508,0.7507,0.7501,0.7507,0.7508,20.8
+Decision Tree Classifier,0.703,0.7061,0.7401,0.7402,0.7398,0.7405,0.7401,15.1
+Random Forest Classifier,0.8177,0.7977,0.7395,0.7391,0.7384,0.7395,0.7395,43.5
+Gradient-Boosted Trees (GBT),0.8287,0.8116,0.7487,0.7486,0.7482,0.7486,0.7487,54.9
